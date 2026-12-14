@@ -1,6 +1,8 @@
 # Dyo
 
-Dyo (Dynamic Overlay) é uma ilha dinâmica presa à borda da tela, como um notch, que mostra o que está acontecendo no computador. Foco em Windows.
+Dyo (Dynamic Overlay) é uma ilha dinâmica presa à borda da tela.
+
+![Demonstração da ilha do Dyo](.github/media/demo.gif)
 
 ## Pré-requisitos
 
@@ -11,14 +13,14 @@ Dyo (Dynamic Overlay) é uma ilha dinâmica presa à borda da tela, como um notc
 
 ## Comandos
 
-| Comando | O que faz |
-|---|---|
-| `pnpm install` | Instala as dependências |
-| `pnpm dev` | Abre o app (Tauri + Vite) |
-| `pnpm build` | Gera o instalador |
-| `pnpm test` | Roda os testes |
-| `pnpm verify` | Formata, corrige o lint e roda o knip |
-| `pnpm check` | Confere tudo: formato, lint, knip, tipos, cobertura e Rust |
+| Comando        | O que faz                                                  |
+| -------------- | ---------------------------------------------------------- |
+| `pnpm install` | Instala as dependências                                    |
+| `pnpm dev`     | Abre o app (Tauri + Vite)                                  |
+| `pnpm build`   | Gera o instalador                                          |
+| `pnpm test`    | Roda os testes                                             |
+| `pnpm verify`  | Formata, corrige o lint e roda o knip                      |
+| `pnpm check`   | Confere tudo: formato, lint, knip, tipos, cobertura e Rust |
 
 ## Leia mais
 
