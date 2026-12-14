@@ -1,0 +1,342 @@
+.board {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.board .row {
+  display: flex;
+  flex: none;
+  gap: 8px;
+  height: 132px;
+}
+
+.board-item,
+.board .slot,
+.empty-board {
+  position: relative;
+  box-sizing: border-box;
+  flex: none;
+  height: 100%;
+  border-radius: var(--radius-widget);
+  transition: width var(--expand) var(--ease-out);
+}
+
+.board-content {
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-widget);
+}
+
+.board.customizing .board-item {
+  cursor: grab;
+  touch-action: none;
+}
+
+.board.customizing .board-item.lifted {
+  z-index: 2;
+  cursor: grabbing;
+  filter: drop-shadow(0 6px 12px rgb(0 0 0 / 45%));
+}
+
+.board-item::after {
+  position: absolute;
+  inset: 0;
+  border: 1px dashed var(--soft);
+  border-radius: inherit;
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--enter) ease;
+}
+
+.board.customizing .board-item::after {
+  opacity: 1;
+}
+
+.board.customizing .board-content {
+  pointer-events: none;
+}
+
+.island .board .remove {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 1;
+  width: 24px;
+  min-width: 24px;
+  height: 24px;
+  border-radius: 12px;
+  background: var(--selected);
+  --icon-size: 16px;
+
+  @starting-style {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+.island .board .remove:hover {
+  background: #4a5163;
+}
+
+.board .resize-handle {
+  position: absolute;
+  top: 50%;
+  right: -16px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 12px;
+  background: var(--accent);
+  color: #000;
+  cursor: ew-resize;
+  transform: translateY(-50%);
+  touch-action: none;
+  transition: transform var(--fast) var(--ease-out);
+  --icon-size: 20px;
+
+  @starting-style {
+    transform: translateY(-50%) scale(0);
+  }
+}
+
+.board .resize-handle .icon {
+  rotate: 90deg;
+}
+
+.board .resize-handle:hover,
+.board .resize-handle:active {
+  transform: translateY(-50%) scale(1.12);
+}
+
+.board .resize-handle:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.board-item.last .resize-handle {
+  right: -12px;
+}
+
+.board .slot,
+.empty-board {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface);
+  text-align: center;
+}
+
+.board .slot {
+  gap: 6px;
+  border: 1px dashed var(--accent);
+  color: var(--muted);
+  font-size: var(--text-small);
+  transition:
+    width var(--expand) var(--ease-out),
+    background-color var(--fast) ease,
+    transform var(--fast) var(--ease-out);
+}
+
+.board .slot .icon {
+  color: var(--accent);
+  --icon-size: 28px;
+}
+
+.board .slot strong {
+  color: var(--ink);
+  font-size: var(--text-body);
+  font-weight: 500;
+}
+
+.board .slot.over {
+  background: var(--selected);
+  transform: scale(1.02);
+}
+
+.empty-board {
+  gap: 8px;
+}
+
+.empty-board .icon {
+  color: var(--muted);
+  --icon-size: 26px;
+}
+
+.empty-board strong {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.island .board .add,
+.island .board .done {
+  height: 32px;
+  padding: 0 18px;
+  border-radius: 16px;
+  background: var(--accent);
+  color: #000;
+  font-weight: 600;
+}
+
+.island .board .add:hover,
+.island .board .done:hover {
+  background: var(--focus);
+}
+
+.tray {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  height: 58px;
+  margin-top: 15px;
+}
+
+.tray::before {
+  position: absolute;
+  top: -4px;
+  right: 6px;
+  left: 6px;
+  height: 1px;
+  background: var(--hover);
+  content: "";
+}
+
+.carousel {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 470px;
+}
+
+.island .tray .arrow {
+  width: 28px;
+  min-width: 28px;
+  height: 28px;
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.island .tray .arrow:hover {
+  background: var(--hover);
+}
+
+.viewport {
+  width: 402px;
+  overflow: hidden;
+}
+
+.options {
+  display: flex;
+  padding: 1px;
+}
+
+.island .tray .option {
+  flex-direction: column;
+  gap: 6px;
+  width: 80px;
+  min-width: 80px;
+  height: 56px;
+  border-radius: 10px;
+  color: var(--soft);
+  touch-action: none;
+}
+
+.island .tray .option:hover {
+  background: transparent;
+}
+
+.island .tray .option[aria-disabled="true"] {
+  opacity: 0.47;
+  cursor: default;
+}
+
+.option-tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--tone, var(--accent));
+  transition:
+    background-color var(--fast) ease,
+    transform var(--fast) var(--ease-out);
+}
+
+.island .tray .option:not([aria-disabled="true"]):hover .option-tile {
+  background: var(--hover);
+  transform: translateY(-2px);
+}
+
+.option-label {
+  font-size: var(--text-small);
+  white-space: nowrap;
+}
+
+.tray-divider {
+  width: 1px;
+  height: 34px;
+  margin: 0 9px 0 8px;
+  background: var(--line);
+}
+
+.island .tray .cancel {
+  width: 30px;
+  height: 30px;
+  margin-right: 8px;
+  border-radius: 15px;
+  --icon-size: 22px;
+}
+
+.island .board .done {
+  width: 88px;
+  margin-left: auto;
+  padding: 0;
+}
+
+.ghost {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  height: 54px;
+  padding: 0 14px 0 12px;
+  border: 1px solid var(--accent);
+  border-radius: 12px;
+  background: var(--hover);
+  box-shadow: 0 8px 20px rgb(0 0 0 / 45%);
+  color: var(--ink);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.ghost .icon {
+  color: var(--tone, var(--accent));
+  --icon-size: 22px;
+}
+
+.board.placing {
+  cursor: grabbing;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .board-item,
+  .board .slot,
+  .empty-board,
+  .board-item::after,
+  .board .resize-handle {
+    transition: none;
+  }
+}

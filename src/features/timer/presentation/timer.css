@@ -1,0 +1,107 @@
+.timer-widget {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  height: 100%;
+  padding: 12px 16px 16px 14px;
+  background: var(--surface);
+}
+
+.timer-header {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 18px;
+  color: var(--coral);
+  --icon-size: 18px;
+}
+
+.island .timer-cancel {
+  width: 22px;
+  min-width: 22px;
+  height: 22px;
+  margin-left: auto;
+  border-radius: 11px;
+  color: var(--muted);
+  --icon-size: 16px;
+}
+
+.timer-face {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 11px;
+}
+
+.timer-time {
+  font-family: var(--font-display);
+  font-size: var(--text-display);
+  font-weight: 500;
+  line-height: 44px;
+  letter-spacing: -0.01em;
+}
+
+.timer-widget[data-status="paused"] .timer-time {
+  color: var(--muted);
+}
+
+.timer-widget[data-status="ready"] .timer-time {
+  cursor: ns-resize;
+}
+
+.island .timer-toggle {
+  width: 32px;
+  height: 32px;
+  margin-right: 3px;
+  border-radius: 10px;
+  background: var(--hover);
+  --icon-size: 20px;
+}
+
+.island .timer-toggle:hover {
+  background: var(--selected);
+}
+
+.timer-track {
+  position: relative;
+  height: 4px;
+  margin-top: auto;
+  margin-left: 2px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--line);
+}
+
+.timer-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: 2px;
+  background: var(--coral);
+  transform-origin: left;
+  transition: transform 1s linear;
+}
+
+.timer-adjust {
+  display: flex;
+  gap: 6px;
+  margin-top: auto;
+}
+
+.island .timer-adjust button {
+  height: 22px;
+  padding: 0 10px;
+  border-radius: 11px;
+  background: var(--hover);
+  color: var(--muted);
+  font-size: var(--text-small);
+}
+
+.island .timer-adjust button:hover {
+  color: var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .timer-fill {
+    transition: none;
+  }
+}

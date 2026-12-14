@@ -1,0 +1,115 @@
+.notifications {
+  height: 132px;
+}
+
+.notifications ul {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+  scrollbar-width: thin;
+  scrollbar-color: var(--soft) transparent;
+}
+
+.notification {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 14px;
+  box-sizing: border-box;
+  height: 62px;
+  padding: 0 14px;
+  overflow: hidden;
+  border-radius: var(--radius-widget);
+  background: var(--surface);
+  color: var(--tone, var(--accent));
+  --icon-size: 24px;
+}
+
+.notification-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  color: var(--ink);
+}
+
+.notification-text strong,
+.notification-text span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.notification-text strong {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.notification-text span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.notification-corner {
+  display: grid;
+  align-self: flex-start;
+  place-items: center end;
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: var(--text-small);
+}
+
+.notification-corner > * {
+  grid-area: 1 / 1;
+  transition: opacity var(--fast) ease;
+}
+
+.island .notification-corner button {
+  width: 24px;
+  min-width: 24px;
+  height: 24px;
+  margin: -6px -6px 0 0;
+  border-radius: 12px;
+  opacity: 0;
+  --icon-size: 16px;
+}
+
+.notification:hover .notification-corner time {
+  opacity: 0;
+}
+
+.island .notification:hover .notification-corner button,
+.island .notification-corner button:focus-visible {
+  opacity: 1;
+}
+
+.notifications-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 100%;
+  border-radius: var(--radius-widget);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.notifications-empty .icon {
+  color: var(--soft);
+  --icon-size: 26px;
+}
+
+.notifications-empty strong {
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 500;
+}

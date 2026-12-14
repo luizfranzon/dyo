@@ -1,0 +1,78 @@
+.clock-widget {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  height: 100%;
+  padding: 14px;
+  background: radial-gradient(80% 80% at 90% 120%, var(--glow), transparent), var(--surface);
+  container-type: inline-size;
+}
+
+.clock-date {
+  display: flex;
+  justify-content: space-between;
+  align-self: stretch;
+  font-size: var(--text-small);
+  line-height: 13px;
+}
+
+.clock-weekday {
+  color: var(--violet);
+  font-weight: 700;
+}
+
+.clock-day {
+  color: var(--muted);
+}
+
+.clock-time {
+  margin-top: 14px;
+  font-family: var(--font-display);
+  font-size: 40px;
+  font-weight: 500;
+  line-height: 48px;
+  letter-spacing: -0.01em;
+}
+
+.clock-zone {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.clock-zone.short {
+  display: none;
+}
+
+@container (width < 120px) {
+  .clock-widget {
+    padding: 7px 12px 12px;
+  }
+
+  .clock-date {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1px;
+  }
+
+  .clock-time {
+    margin-top: 7px;
+    font-size: 28px;
+    line-height: 34px;
+  }
+
+  .clock-zone {
+    margin-top: auto;
+  }
+
+  .clock-zone.long {
+    display: none;
+  }
+
+  .clock-zone.short {
+    display: block;
+  }
+}

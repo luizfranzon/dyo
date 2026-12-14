@@ -1,0 +1,69 @@
+:root {
+  --island: #000000;
+  --ink: #ffffff;
+  --muted: #bbc0cb;
+  --soft: #959dac;
+  --surface: #181a20;
+  --hover: #272a34;
+  --selected: #373d4b;
+  --accent: #9acbff;
+  --action: #72b5ff;
+  --focus: #c2daff;
+  --line: #414654;
+  --glow: #7045c488;
+  --coral: #ff9b76;
+  --violet: #ae95ff;
+  --sky: #7779e8;
+  --ice: #a5dbff;
+  --haze: #f7b4cd;
+  --disabled: #737986;
+  --danger: #ffac99;
+  --teal: #78dfca;
+  --amber: #ffd184;
+
+  --text-display: 36px;
+  --text-title: 16px;
+  --text-body: 13px;
+  --text-small: 11px;
+
+  --radius-island: 18px;
+  --radius-widget: 14px;
+  --gap: 8px;
+  --pad: 12px;
+  --column: 96px;
+
+  --font-ui:
+    "Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", Inter, system-ui, sans-serif;
+  --font-display:
+    "Segoe UI Variable Display", "Segoe UI Variable", "Segoe UI", Inter, system-ui, sans-serif;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --fast: 150ms;
+  --enter: 250ms;
+  --expand: 350ms;
+}
+
+[data-tone="coral"] {
+  --tone: var(--coral);
+}
+
+[data-tone="violet"] {
+  --tone: var(--violet);
+}
+
+[data-tone="accent"] {
+  --tone: var(--accent);
+}
+
+[data-tone="teal"] {
+  --tone: var(--teal);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --fast: 0ms;
+    --enter: 0ms;
+    --expand: 0ms;
+  }
+}
